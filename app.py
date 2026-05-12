@@ -3,6 +3,22 @@ import streamlit.components.v1 as components
 import base64
 import os
 
+# Page setup
+st.set_page_config(layout="wide", page_title="Portfolio")
+
+# In image_9091d8.png, index.html is in the main folder
+html_file = "index.html"
+
+if os.path.exists(html_file):
+    with open(html_file, "r", encoding="utf-8") as f:
+        html_content = f.read()
+    
+    # We add a height to make sure the scrollbar works for your full CV
+    components.html(html_content, height=2000, scrolling=True)
+else:
+    st.error("Cannot find index.html. Check the file name in your repo!")
+
+
 # --- UTILS ---
 def load_file(file_path):
     """Loads text content from a file."""
